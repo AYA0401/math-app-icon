@@ -21,7 +21,11 @@
 <a href="https://claude.ai/code/artifact/f21c73ab-72d1-42ae-9974-9048dad4b180">안 열리면 여기를 누르세요</a>
 <script>
   // 바탕화면 바로가기를 만들 때는 이 페이지에 머물러야 아이콘을 고를 수 있다 — 주소 끝에 ?stay 를 붙이면 넘어가지 않는다.
-  if (!/[?&]stay/.test(location.search)) location.replace("https://claude.ai/code/artifact/f21c73ab-72d1-42ae-9974-9048dad4b180");
+  // ?stay 로 열면 주소에서 ?stay 를 지워 둔다 — 그래야 바로가기에는 «넘어가는» 주소가 저장된다.
+  if (/[?&]stay/.test(location.search)) {
+    history.replaceState(null, "", location.pathname);
+    document.querySelector("p").textContent = "이 화면에서 메뉴 → «홈 화면에 추가»를 누르세요";
+  } else location.replace("https://claude.ai/code/artifact/f21c73ab-72d1-42ae-9974-9048dad4b180");
 </script>
 </body>
 </html>
